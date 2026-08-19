@@ -1,0 +1,23 @@
+[package]
+name = "seventy-nine-note"
+version = "1.0.0"
+edition = "2024"
+description = "79 Note - GPUI desktop notes backed by PostgreSQL"
+
+[dependencies]
+anyhow = "1"
+chrono = "0.4"
+dotenvy = "0.15"
+gpui = "0.2.2"
+gpui-component = "0.5.1"
+postgres = { version = "0.19", features = ["with-chrono-0_4"] }
+r2d2 = "0.8"
+r2d2_postgres = "0.18"
+smol = "2"
+openssl = { version = "0.10", features = ["vendored"] }
+postgres-openssl = "0.5"
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = "symbols"
